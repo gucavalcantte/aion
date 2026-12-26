@@ -8,9 +8,10 @@ import { data as fData } from "@/lib/formato";
 
 import { removerEstudo } from "./acoes";
 import { FormularioEstudo } from "./formulario";
+import { useVisualizador } from "./visualizador-estudos";
 
 export function Galeria({ estudos, ativos }: { estudos: EstudoComImagem[]; ativos: { codigo: string; nome: string }[] }) {
-  const [ampliada, setAmpliada] = useState<EstudoComImagem | null>(null);
+  const { abrir } = useVisualizador();
   const [editando, setEditando] = useState<EstudoComImagem | null>(null);
 
   return (
@@ -22,7 +23,7 @@ export function Galeria({ estudos, ativos }: { estudos: EstudoComImagem[]; ativo
               {estudo.imagem ? (
                 <button
                   type="button"
-                  onClick={() => setAmpliada(estudo)}
+                  onClick={() => abrir(estudo.id)}
                   aria-label="Ampliar print"
                   className="group relative size-full"
                 >
@@ -79,33 +80,6 @@ export function Galeria({ estudos, ativos }: { estudos: EstudoComImagem[]; ativo
 
       {editando && (
         <FormularioEstudo dia={editando.data} ativos={ativos} estudo={editando} aoFechar={() => setEditando(null)} />
-      )}
-
-      {ampliada?.imagem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Print ampliado"
-          onClick={() => setAmpliada(null)}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/85 p-8"
-        >
-          <p className="num text-[15px] text-white/80">
-            {ampliada.ativo} · {ampliada.tempo_grafico} · {fData(ampliada.data)}
-          </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={ampliada.imagem}
-            alt=""
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[78vh] max-w-full rounded-lg object-contain shadow-2xl"
-          />
-          {ampliada.observacao && (
-            <p className="max-w-[680px] whitespace-pre-wrap text-center text-[14px] leading-relaxed text-white/70">
-              {ampliada.observacao}
-            </p>
-          )}
-          <p className="text-[13px] text-white/50">clique fora para fechar</p>
-        </div>
       )}
     </>
   );

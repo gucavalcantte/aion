@@ -8,6 +8,7 @@ import { inteiro } from "@/lib/formato";
 import { FormularioEstudo } from "./formulario";
 import { Galeria } from "./galeria";
 import { SeletorMes } from "./seletor-mes";
+import { BotaoVisualizar, VisualizadorProvider } from "./visualizador-estudos";
 
 export const metadata = { title: "Estudos do dia — AION" };
 
@@ -28,7 +29,7 @@ export default async function PaginaEstudos({ searchParams }: PageProps<"/estudo
   const [, mesNum] = mes.split("-").map(Number);
 
   return (
-    <>
+    <VisualizadorProvider estudos={estudos}>
       <header className="mb-[18px] flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div>
           <h1 className="display text-[30px] leading-[1.05]">Estudos do dia</h1>
@@ -38,6 +39,7 @@ export default async function PaginaEstudos({ searchParams }: PageProps<"/estudo
         </div>
         <div className="flex flex-wrap gap-2.5">
           <SeletorMes mes={mes} />
+          <BotaoVisualizar />
           <FormularioEstudo dia={diaSelecionado} ativos={ativos} />
         </div>
       </header>
@@ -80,7 +82,7 @@ export default async function PaginaEstudos({ searchParams }: PageProps<"/estudo
           )}
         </section>
       </div>
-    </>
+    </VisualizadorProvider>
   );
 }
 
