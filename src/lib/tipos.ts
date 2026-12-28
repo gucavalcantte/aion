@@ -8,6 +8,8 @@ export type Conta = {
   id: string;
   created_at: string;
   numero: string;
+  /** Apelido opcional; ver `lib/conta.ts`. */
+  nome: string | null;
   tipo_conta: TipoConta;
   moeda: Moeda;
   corretora: Corretora;

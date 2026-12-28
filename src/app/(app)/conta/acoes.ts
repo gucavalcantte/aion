@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { lerNomeDaConta } from "@/lib/conta";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
 export type EstadoConta = { erro?: string };
@@ -22,6 +23,7 @@ export async function salvarConta(
 ): Promise<EstadoConta> {
   const id = String(dados.get("id") ?? "").trim();
   const numeroConta = String(dados.get("numero") ?? "").trim();
+  const nomeLido = lerNomeDaConta(dados.get("nome"));
   const tipo = String(dados.get("tipo_conta") ?? "");
   const corretoraConta = String(dados.get("corretora") ?? "");
   const saldoInicial = numero(dados.get("saldo_inicial"));
@@ -30,6 +32,7 @@ export async function salvarConta(
   const mlpd = numero(dados.get("mlpd"));
   const isPadrao = dados.get("is_padrao") === "on";
 
+  if ("erro" in nomeLido) return nomeLido;
   if (!numeroConta) return { erro: "Informe o número da conta." };
   if (tipo !== "Remunerada" && tipo !== "Simulador") return { erro: "Escolha o tipo da conta." };
   if (!corretoraConta) return { erro: "Escolha a corretora da conta." };
@@ -50,6 +53,7 @@ export async function salvarConta(
   }
 
   const campos = {
+    nome: nomeLido.nome,
     numero: numeroConta,
     tipo_conta: tipo,
     // A moeda não é enviada: o banco a define a partir da corretora.

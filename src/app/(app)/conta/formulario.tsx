@@ -66,6 +66,11 @@ function CorpoDoFormulario({
 
       <div className="flex flex-col gap-[17px]">
         <div>
+          <label className={rotulo} htmlFor="nome">Nome da conta (opcional)</label>
+          <input id="nome" name="nome" maxLength={40} defaultValue={conta?.nome ?? ""} placeholder="Ylos principal" className={campo} />
+        </div>
+
+        <div>
           <label className={rotulo} htmlFor="numero">Número da conta</label>
           <input id="numero" name="numero" defaultValue={conta?.numero ?? ""} placeholder="512-4471" className={`${campo} num`} />
         </div>
