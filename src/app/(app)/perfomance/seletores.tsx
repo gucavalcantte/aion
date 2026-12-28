@@ -6,12 +6,14 @@
  * <select> — o botão de enviar fica escondido (sr-only) e nada é enviado.
  */
 
+import { rotuloDaConta } from "@/lib/conta";
+
 export function SeletorConta({
   contas,
   atual,
   mes,
 }: {
-  contas: { id: string; numero: string; tipo_conta: string }[];
+  contas: { id: string; nome: string | null; numero: string; tipo_conta: string }[];
   atual: string;
   mes: string;
 }) {
@@ -27,7 +29,7 @@ export function SeletorConta({
         className="num h-[38px] rounded-lg border border-line-strong bg-raised px-[13px] text-[14.5px] font-semibold text-ink-2 outline-none"
       >
         {contas.map((c) => (
-          <option key={c.id} value={c.id}>{c.numero} · {c.tipo_conta}</option>
+          <option key={c.id} value={c.id}>{rotuloDaConta(c)}</option>
         ))}
       </select>
       <button type="submit" className="sr-only">Trocar conta</button>

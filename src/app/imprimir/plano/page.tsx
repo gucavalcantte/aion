@@ -1,5 +1,6 @@
 import { Arco } from "@/components/marca";
 import type { Moeda } from "@/lib/ativos";
+import { nomeDaConta } from "@/lib/conta";
 import { CAMPOS_DE_EXECUCAO, carregarPlano } from "@/lib/dados/plano";
 import { data as fData, hora, moeda } from "@/lib/formato";
 
@@ -40,7 +41,7 @@ export default async function ImprimirPlano({ searchParams }: PageProps<"/imprim
           <div className="text-right text-[8.4px] leading-[1.5] text-[#6b6b63]">
             {conta && (
               <p>
-                Conta <span className="num font-semibold text-[#1a1a18]">{conta.numero}</span> · {conta.tipo_conta}
+                Conta <span className="num font-semibold text-[#1a1a18]">{nomeDaConta(conta)}</span> · {conta.tipo_conta}
               </p>
             )}
             {plano?.revisado_em && <p>Revisão <span className="num">{fData(plano.revisado_em)}</span></p>}
