@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 
 import type { Moeda } from "@/lib/ativos";
+import { nomeDaConta } from "@/lib/conta";
 import type { Plano } from "@/lib/dados/plano";
 import { moeda } from "@/lib/formato";
 
@@ -25,7 +26,7 @@ export function FormularioPlano({
   plano: Plano | null;
   /** Os ativos do cadastro do usuário. */
   ativos: { codigo: string; nome: string }[];
-  conta: { id: string; numero: string; moeda: Moeda; mlpt: number; mlpd: number } | null;
+  conta: { id: string; nome: string | null; numero: string; moeda: Moeda; mlpt: number; mlpd: number } | null;
 }) {
   const [estado, acao, enviando] = useActionState(salvarPlano, INICIAL);
   const [sujo, setSujo] = useState(false);
@@ -120,7 +121,7 @@ export function FormularioPlano({
             </div>
             <p className="mt-3 flex items-center justify-between text-[13px]">
               <span className="text-ink-4">
-                {conta ? <>vem da conta <span className="num">{conta.numero}</span></> : "sem conta cadastrada"}
+                {conta ? <>vem da conta <span className="num">{nomeDaConta(conta)}</span></> : "sem conta cadastrada"}
               </span>
               <Link href="/conta">Editar na Conta →</Link>
             </p>

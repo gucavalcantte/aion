@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { BotaoRemover } from "@/components/botao-remover";
 
+import { nomeDaConta } from "@/lib/conta";
 import { buscarConta, listarContas } from "@/lib/dados/contas";
 import { listarCorretorasDoUsuario } from "@/lib/dados/corretoras";
 import { moeda, percentual, VAZIO } from "@/lib/formato";
@@ -79,9 +80,16 @@ function CartaoConta({ conta }: { conta: ContaComSaldo }) {
         (conta.is_padrao ? "border-accent/45" : "border-line")
       }
     >
-      <div className="mb-5 flex items-center justify-between">
-        <div className="flex items-center gap-[11px]">
-          <span className="num text-[17px] font-semibold">{conta.numero}</span>
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-[11px]">
+          {conta.nome ? (
+            <>
+              <span className="min-w-0 text-[17px] font-semibold [overflow-wrap:anywhere]">{conta.nome}</span>
+              <span className="num text-[13px] text-ink-3">{conta.numero}</span>
+            </>
+          ) : (
+            <span className="num text-[17px] font-semibold">{conta.numero}</span>
+          )}
           <span className="inline-flex h-[23px] items-center rounded-md bg-raised px-[9px] text-[12.5px] font-semibold text-ink-3">
             {conta.tipo_conta}
           </span>
@@ -97,8 +105,8 @@ function CartaoConta({ conta }: { conta: ContaComSaldo }) {
             </span>
           )}
         </div>
-        <div className="flex items-center gap-3 text-ink-4">
-          <Link href={`/conta?editar=${conta.id}`} aria-label={`Editar conta ${conta.numero}`} className="text-ink-4 hover:text-ink-2">
+        <div className="flex shrink-0 items-center gap-3 text-ink-4">
+          <Link href={`/conta?editar=${conta.id}`} aria-label={`Editar conta ${nomeDaConta(conta)}`} className="text-ink-4 hover:text-ink-2">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M11.3 2.7a1.6 1.6 0 0 1 2.3 2.3L5.5 13 2 14l1-3.5z" />
             </svg>
@@ -106,8 +114,8 @@ function CartaoConta({ conta }: { conta: ContaComSaldo }) {
           <BotaoRemover
             acao={removerConta}
             campos={{ id: conta.id }}
-            rotulo={`Remover conta ${conta.numero}`}
-            titulo={`Remover a conta ${conta.numero}?`}
+            rotulo={`Remover conta ${nomeDaConta(conta)}`}
+            titulo={`Remover a conta ${nomeDaConta(conta)}?`}
             descricao="A conta sai da lista e deixa de aparecer na Perfomance."
             aviso="Se houver trades registrados nela, o banco bloqueia a remoção — o histórico não se perde por acidente."
           />

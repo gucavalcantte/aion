@@ -120,6 +120,8 @@ Todas as tabelas têm `id`, `user_id`, `created_at`.
 
 ### `contas`
 - `numero` (text) — identificador da conta
+- `nome` (text, **nullable**) — apelido opcional, até 40 caracteres. Nos
+  seletores aparece como "nome · número" (sem nome, "número · tipo")
 - `tipo_conta` (enum)
 - `corretora` (text) — de qual das **corretoras do usuário** a conta opera;
   chave estrangeira `(user_id, corretora)` → `corretoras` (`on update
@@ -335,7 +337,7 @@ Auth (e-mail + senha). Logout volta para esta tela.
 
 ### 5.1 Conta
 
-CRUD simples: número, tipo, corretora (das **corretoras do usuário**), saldo
+CRUD simples: nome (opcional), número, tipo, corretora (das **corretoras do usuário**), saldo
 inicial, MLPT, marcar como padrão. A moeda não é escolhida: vem da corretora
 e aparece ao lado dela. Sem nenhuma corretora cadastrada, o formulário
 mostra "Cadastre uma corretora primeiro" com link. Ações: editar, remover.

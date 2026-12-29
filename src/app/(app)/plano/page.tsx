@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { Moeda } from "@/lib/ativos";
+import { nomeDaConta } from "@/lib/conta";
 import { CAMPOS_DE_EXECUCAO, carregarPlano, type SetupDoPlano } from "@/lib/dados/plano";
 import { data as fData, hora, inteiro, moeda, percentual, VAZIO } from "@/lib/formato";
 
@@ -81,7 +82,7 @@ export default async function PaginaPlano({ searchParams }: PageProps<"/plano">)
               <p className="mt-2.5 flex items-center gap-2 text-[12px] text-ink-4">
                 <span className="inline-block size-[5px] rounded-full bg-accent-soft" />
                 {conta ? (
-                  <>vem da conta <span className="num">{conta.numero}</span>, não se digita aqui</>
+                  <>vem da conta <span className="num">{nomeDaConta(conta)}</span>, não se digita aqui</>
                 ) : (
                   <>cadastre uma conta para estes dois números aparecerem</>
                 )}
